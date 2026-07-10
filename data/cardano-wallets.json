@@ -376,22 +376,6 @@
                     "_dataprocessingstatus": "incomplete"
                 },
                 {
-                    "name": "flint",
-                    "caption": "Flint",
-                    "summary": "Flint Wallet is a non-custodial mobile wallet for Cardano that is available for iOS and Android devices. It is a simple and easy-to-use wallet that is a good option for beginners.",
-                    "description": [
-                        "Chrome-based Browsers",
-                        "Mobile (Android & iOS)"
-                    ],
-                    "images": {
-                        "icon": "flint.icon.svg"
-                    },
-                    "url": "https://flint-wallet.com/",
-                    "user-experiences": ["using-it-for-real", "experienced-cardano-user", "defi"],
-                    "standards": ["cip-30"],
-                    "_dataprocessingstatus": "incomplete"
-                },
-                {
                     "name": "gamechanger",
                     "caption": "GameChanger",
                     "summary": "GameChanger is a mobile wallet that is available for iOS and Android devices. It is a non-custodial wallet, so you have complete control over your private keys. GameChanger is designed for users who are interested in playing blockchain games.",
