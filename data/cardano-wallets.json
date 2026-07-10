@@ -701,25 +701,6 @@
                     "standards": ["cip-99"],
                     "user-experiences": ["keep-it-simple", "getting-started", "using-it-for-real", "experienced-cardano-user"],
                     "_dataprocessingstatus": "incomplete"
-                },
-                {
-                    "name": "yoroi",
-                    "caption": "Yoroi",
-                    "summary": "Developed by EMURGO, a company that builds solutions on the Cardano blockchain, Yoroi is a light wallet, meaning it doesn't download the entire blockchain.",
-                    "description": [
-                        "Chrome-based Browsers (Extension)",
-                        "Firefox Browser (Extension)",
-                        "Mobile (Android & iOS)",
-                        "dGov Compatible",
-                        "Catalyst Registration"
-                    ],
-                    "images": {
-                        "icon": "yoroi.icon.svg"
-                    },
-                    "url": "https://yoroi-wallet.com",
-                    "user-experiences": ["keep-it-simple", "getting-started", "using-it-for-real", "experienced-cardano-user", "dgov"],
-                    "standards": ["cip-99", "cip-30"],
-                    "_dataprocessingstatus": "incomplete"
                 }
             ]
         }
