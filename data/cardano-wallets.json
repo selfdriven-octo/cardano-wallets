@@ -567,21 +567,6 @@
                     "_dataprocessingstatus": "incomplete"
                 },
                 {
-                    "name": "nami",
-                    "caption": "Nami",
-                    "summary": "Nami is a non-custodial wallet that gives you complete control over your private keys. This means you're responsible for securing your own funds, but it also gives you the most flexibility.",
-                    "description": [
-                        "Chrome-based Browsers (Extension)"
-                    ],
-                    "images": {
-                        "icon": "nami.icon.svg"
-                    },
-                    "url": "https://namiwallet.io/",
-                    "user-experiences": ["keep-it-simple", "getting-started", "using-it-for-real", "experienced-cardano-user"],
-                    "standards": ["cip-30"],
-                    "_dataprocessingstatus": "incomplete"
-                },
-                {
                     "name": "nufi",
                     "caption": "NuFi",
                     "summary": "NuFi is a non-custodial wallet, so you have complete control over your private keys. NuFi is designed for users who are interested in DeFi (decentralized finance).",
