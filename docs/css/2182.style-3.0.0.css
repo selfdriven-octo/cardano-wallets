@@ -1238,38 +1238,8 @@ h2 {
 	line-height: 1.4;
 }
 
-.credits-logo {
-	display: inline-block;
-	margin-top: 1rem;
-	padding: 0.625rem 0.875rem;
-	border-radius: 0.75rem;
-	background: #ffffff;
-}
-
-.credits-logo img {
-	width: 8.25rem;
-	height: auto;
-}
-
-.credits-version {
-	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
-	gap: 0.625rem;
-}
-
 .credits-version p {
 	font-weight: 700;
-}
-
-.back .button {
-	border-color: var(--pocket-ink);
-	color: var(--pocket-ink);
-}
-
-.back .button:hover {
-	background: var(--pocket-ink);
-	color: var(--pocket);
 }
 
 /* ---------- Narrower than one toolbar row: filters take their own line ---------- */

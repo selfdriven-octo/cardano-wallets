@@ -112,4 +112,5 @@ Type: Atkinson Hyperlegible Next for everything, Atkinson Hyperlegible Mono for 
 - Keystone's `url` has a leading space in the data; `safeUrl()` trims it.
 - `data/cardano-wallets-news.json` has one duplicated entry (Begin Wallet Overview, 24MAR2024). The page hides the repeat; the data still has it.
 - v1 mixed `selfdriven-foundation` and `selfdriven-octo` in its GitHub links. v3 uses `selfdriven-octo` throughout; both cloned to the same commit on 2026-11-28.
+- The credits read "A Cardano Community Project / Supported by the selfdriven Foundation / A companion of dSociety.io", with no logo. The Catalyst proposal button was removed on the owner's instruction, so the "see Catalyst Proposal" at the end of About's first column no longer has a link on the page.
 - The hidden v1 "Connect" card (CIP-30 balance viewer in `2182.cardano.wallets.util-2.0.0.js`) and the hidden Google Form link are not in v3. Both still exist in `classic.html`.

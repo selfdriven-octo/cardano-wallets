@@ -5,7 +5,7 @@
 	  data/cardano-wallets-news.json  -> cardano.wallets.news.data[]
 	Everything from the JSON goes through esc() / safeUrl() before it reaches the page.
 
-	Supported by selfdrivenOcto "Be Curious, Be Caring" & Turlia.
+	Supported by the selfdriven Foundation. A companion of dSociety.io.
 */
 
 (function ()
