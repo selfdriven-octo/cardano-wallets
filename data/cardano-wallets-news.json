@@ -6,6 +6,78 @@
                 "schema": {},
                 "data": [
                     {
+                        "date": "23NOV2026",
+                        "by": "KuCoin News",
+                        "description": "SecondFi says recovery requests are largely complete; its recovery tool now reads old Yoroi QR backups.",
+                        "status": "active",
+                        "type": "website",
+                        "url": "https://www.kucoin.com/news/flash/secondfi-asset-recovery-tool-returns-over-136m-ada-adds-yoroi-qr-backup-support"
+                    },
+                    {
+                        "date": "02OCT2026",
+                        "by": "Essential Cardano",
+                        "description": "Lace 2.4 released with RealFi built in and support for the Ledger V8 Cardano app.",
+                        "status": "active",
+                        "type": "website",
+                        "url": "https://www.essentialcardano.io/development-update/weekly-development-report-2026-10-02"
+                    },
+                    {
+                        "date": "01SEP2026",
+                        "by": "Daedalus",
+                        "description": "Daedalus 11.3.0: Se7en Labs takes over Daedalus support from IOG.",
+                        "status": "active",
+                        "type": "website",
+                        "url": "https://github.com/input-output-hk/daedalus/releases/tag/11.3.0"
+                    },
+                    {
+                        "date": "22JUL2026",
+                        "by": "Cointelegraph",
+                        "description": "SecondFi and Yoroi wallets to wind down after 16.1M ADA theft.",
+                        "status": "active",
+                        "type": "website",
+                        "url": "https://cointelegraph.com/news/secondfi-shutdown-ada-theft-wallet-flaw"
+                    },
+                    {
+                        "date": "07JUL2026",
+                        "by": "Cointelegraph",
+                        "description": "Ctrl Wallet to shut down on 3 August after an exploit that hit some Cardano wallets.",
+                        "status": "active",
+                        "type": "website",
+                        "url": "https://cointelegraph.com/news/ctrl-wallet-shutdown-security-exploit"
+                    },
+                    {
+                        "date": "25MAY2026",
+                        "by": "Weekly Cardano Digest",
+                        "description": "Lace iOS app goes live on the App Store.",
+                        "status": "active",
+                        "type": "website",
+                        "url": "https://www.cardanonewsletter.com/p/127"
+                    },
+                    {
+                        "date": "10MAY2026",
+                        "by": "U.Today",
+                        "description": "Lace 2.0 brings Cardano, Midnight and Bitcoin into one wallet.",
+                        "status": "active",
+                        "type": "website",
+                        "url": "https://u.today/cardano-web3-wallet-gets-new-update-ahead-of-major-hard-fork"
+                    },
+                    {
+                        "date": "05JAN2026",
+                        "by": "P2P.org",
+                        "description": "Tangem adds native ADA staking in its app.",
+                        "status": "active",
+                        "type": "website",
+                        "url": "https://www.globenewswire.com/news-release/2026/01/05/3213160/0/en/P2P-org-Powers-Native-Cardano-Staking-for-Tangem-Wallet-Users.html"
+                    },
+                    {
+                        "date": "02OCT2025",
+                        "by": "Brave",
+                        "description": "Brave Wallet completes its Cardano integration.",
+                        "status": "active",
+                        "type": "website",
+                        "url": "https://brave.com/blog/cardano-in-brave-wallet/"
+                    },
+                    {
                         "date": "24APR2024",
                         "by": "Dapp Central",
                         "description": "Please Don't Fall For This Scam!!",
