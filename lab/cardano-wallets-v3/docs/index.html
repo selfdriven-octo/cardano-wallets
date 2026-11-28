@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<title>Cardano Wallets</title>
+	<meta name="description" content="A list of well-known Cardano wallets. A Cardano community project.">
+	<link rel="canonical" href="https://www.cardanowallets.io/">
+
+	<meta property="og:type" content="website">
+	<meta property="og:url" content="https://www.cardanowallets.io/">
+	<meta property="og:title" content="Cardano Wallets">
+	<meta property="og:description" content="A list of well-known Cardano wallets.">
+
+	<meta name="color-scheme" content="light dark">
+	<meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#060c22" media="(prefers-color-scheme: dark)">
+
+	<link rel="icon" href="images/cardano.png">
+	<link rel="apple-touch-icon" href="images/cardano.png">
+
+	<link rel="preload" href="fonts/atkinson-hyperlegible-next-var.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="css/2182.style-3.0.0.css">
+
+	<script>
+		/* Apply a saved theme before first paint. No saved theme = follow the device. */
+		try {
+			var t = localStorage.getItem('cardano-wallets-theme');
+			if (t === 'light' || t === 'dark') { document.documentElement.setAttribute('data-theme', t); }
+		} catch (e) {}
+	</script>
+</head>
+
+<body>
+	<a class="skip" href="#wallets">Skip to the wallet list</a>
+
+	<header class="top">
+		<div class="wrap top-row">
+			<a class="brand" href="/" aria-label="Cardano Wallets, home">
+				<img src="images/cardano-logo.png" alt="Cardano" width="1251" height="253">
+			</a>
+
+			<nav class="top-nav" aria-label="On this page">
+				<a href="#wallets">Wallets</a>
+				<a href="#protect">Protect yourself</a>
+				<a href="#news">News</a>
+				<a href="#about">About</a>
+			</nav>
+
+			<button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+				<svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+				<svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg>
+			</button>
+		</div>
+	</header>
+
+	<main>
+		<div class="wrap hero">
+			<!-- The fan of cards is a picture of the list below it, so it is hidden from assistive tech and the tab order. -->
+			<div class="deck" id="wallet-deck" aria-hidden="true"></div>
+
+			<div class="pocket">
+				<h1><span class="vh">Cardano </span>Wallets</h1>
+				<p class="tagline">A list of well-known Cardano wallets.</p>
+				<p class="sticker" id="wallet-sticker" aria-hidden="true" hidden><b></b><span></span></p>
+			</div>
+		</div>
+
+		<section id="wallets" aria-label="Wallet list">
+			<div class="tools">
+				<form class="wrap tools-row" id="wallet-tools" role="search" autocomplete="off">
+					<label class="search">
+						<span class="vh">Search wallets</span>
+						<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.6 15.6 5 5"/></svg>
+						<input type="search" id="wallet-search" placeholder="Search" spellcheck="false" autocapitalize="off">
+						<kbd aria-hidden="true">/</kbd>
+					</label>
+
+					<fieldset class="filters">
+						<legend class="vh">Filters</legend>
+						<label class="chip">
+							<input type="checkbox" id="filter-simple">
+							<span class="chip-face"><span class="long">Keep it simple, I'm new to Cardano!</span><span class="short">Keep it simple!</span></span>
+						</label>
+						<label class="chip">
+							<input type="checkbox" id="filter-dgov">
+							<span class="chip-face"><span class="long">dGov compatible</span><span class="short">dGov</span></span>
+						</label>
+						<label class="chip" title="Wallets seeking community testing">
+							<input type="checkbox" id="filter-beta">
+							<span class="chip-face"><span class="long">Include beta wallets</span><span class="short">Show beta</span></span>
+						</label>
+					</fieldset>
+
+					<output class="count" id="wallet-count" for="wallet-search filter-simple filter-dgov filter-beta"></output>
+				</form>
+			</div>
+
+			<div class="wrap">
+				<p class="hint">The address under each name is where its link goes. Check it before you install anything.</p>
+
+				<ul class="grid" id="wallet-list" role="list" aria-busy="true">
+					<li class="tile is-loading" aria-hidden="true"><div class="face"></div><div class="below"><span class="bar w70"></span><span class="bar w55"></span><span class="bar w40"></span></div></li>
+					<li class="tile is-loading" aria-hidden="true"><div class="face"></div><div class="below"><span class="bar w70"></span><span class="bar w55"></span><span class="bar w40"></span></div></li>
+					<li class="tile is-loading" aria-hidden="true"><div class="face"></div><div class="below"><span class="bar w70"></span><span class="bar w55"></span><span class="bar w40"></span></div></li>
+					<li class="tile is-loading" aria-hidden="true"><div class="face"></div><div class="below"><span class="bar w70"></span><span class="bar w55"></span><span class="bar w40"></span></div></li>
+					<li class="tile is-loading" aria-hidden="true"><div class="face"></div><div class="below"><span class="bar w70"></span><span class="bar w55"></span><span class="bar w40"></span></div></li>
+					<li class="tile is-loading" aria-hidden="true"><div class="face"></div><div class="below"><span class="bar w70"></span><span class="bar w55"></span><span class="bar w40"></span></div></li>
+					<li class="tile is-loading" aria-hidden="true"><div class="face"></div><div class="below"><span class="bar w70"></span><span class="bar w55"></span><span class="bar w40"></span></div></li>
+					<li class="tile is-loading" aria-hidden="true"><div class="face"></div><div class="below"><span class="bar w70"></span><span class="bar w55"></span><span class="bar w40"></span></div></li>
+				</ul>
+
+				<div class="state" id="wallet-empty" hidden>
+					<p id="wallet-empty-text">No wallets match your search and filters.</p>
+					<p class="state-actions">
+						<button class="button" type="button" id="wallet-include-beta" hidden>Include beta wallets</button>
+						<button class="button" type="button" id="wallet-clear">Clear search and filters</button>
+					</p>
+				</div>
+
+				<div class="state" id="wallet-error" hidden>
+					<p>The wallet list didn't load. Check your connection, then load it again.</p>
+					<p class="state-actions">
+						<button class="button" type="button" id="wallet-retry">Load the list again</button>
+						<a class="button" href="https://github.com/selfdriven-octo/cardano-wallets/blob/main/data/cardano-wallets.json" target="_blank" rel="noopener">Read the data on GitHub</a>
+					</p>
+				</div>
+
+				<noscript>
+					<div class="state">
+						<p>This list needs JavaScript. You can read the wallet data at
+							<a href="https://github.com/selfdriven-octo/cardano-wallets/blob/main/data/cardano-wallets.json">github.com/selfdriven-octo/cardano-wallets</a>.</p>
+					</div>
+				</noscript>
+
+				<p class="disclaimer">
+					<strong>The listing of a wallet is in no way an endorsement of the wallet. Do your own research!</strong>
+					This wallet list is not exhaustive.
+				</p>
+			</div>
+		</section>
+
+		<section class="hazard" id="protect" aria-labelledby="protect-title">
+			<div class="wrap">
+				<div class="section-head">
+					<h2 id="protect-title">Protect yourself</h2>
+					<a class="button" href="https://cardano.ninja" target="_blank" rel="noopener">
+						<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6 2.8 19.5h18.4L12 3.6Z"/><path d="M12 10v4.4M12 17.1v.1"/></svg>
+						Alerts
+						<svg class="icon icon-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16.5 7.5M9.5 7.5h7v7"/></svg>
+					</a>
+				</div>
+
+				<ol class="rules" id="cardano-wallets-alert-view">
+					<li>
+						<p class="rule">Always make sure that the wallet you are installing is legitimate.</p>
+						<p>i.e. from one of the links in the wallets listed on this site.</p>
+						<p>Don't trust a link that has been sent to you!</p>
+					</li>
+					<li>
+						<p class="rule">Generally, "Air Drop Websites" are a scam.</p>
+						<p>Apply the rule: if it's too good to be true, it probably isn't!</p>
+					</li>
+					<li>
+						<p class="rule">Watch out for "Airdrop Tokens" that are sent to your wallet.</p>
+						<p>The URL link in the token will lead you to a website that will send many tokens from your wallet to the creator of the scam website when you sign the transaction.</p>
+						<p>Apply the rule: if it's too good to be true, it probably isn't!</p>
+					</li>
+					<li>
+						<p class="rule">Look out for deep-fake GenerativeAI based Videos!</p>
+						<p>Again, apply the rule: if it's too good to be true, it probably isn't!</p>
+					</li>
+					<li>
+						<p class="rule">Look out for social media impersonation.</p>
+						<p>Check the date when the account was created, the number of followers and look closely at the handle, they will typically change one character.</p>
+					</li>
+					<li>
+						<p class="rule">Be very careful who you trust.</p>
+						<p>Always independently verify who they say they are.</p>
+						<p>Never share your wallets seed-phrase with anyone!</p>
+					</li>
+					<li>
+						<p class="rule">Check the transaction you are sending from your wallet before sending/signing the transaction!</p>
+					</li>
+					<li>
+						<p class="rule">Consider creating a wallet that you use as your transactional (hot) wallet.</p>
+						<p>i.e. have a main (cold) wallet and then send only the assets you plan to use with the website/app to the transactional (hot) wallet. Once you've finished interacting with the website/app using your transactional (hot) wallet, send assets back to your main (cold) wallet.</p>
+					</li>
+				</ol>
+			</div>
+		</section>
+
+		<section class="wrap section" id="news" aria-labelledby="news-title">
+			<div class="section-head">
+				<h2 id="news-title">News</h2>
+				<button class="button" type="button" id="news-suggest-toggle" aria-expanded="false" aria-controls="news-suggest">Suggest</button>
+			</div>
+
+			<p class="suggest" id="news-suggest" hidden>
+				If you have news that you think should be shared, then please do a PR (update) @
+				<a href="https://github.com/selfdriven-octo/cardano-wallets/blob/main/data/cardano-wallets-news.json" target="_blank" rel="noopener">cardano-wallets-news.json</a>
+				and add any news.
+			</p>
+
+			<ul class="news" id="wallet-news-view" role="list"></ul>
+		</section>
+	</main>
+
+	<footer class="wrap back-wrap">
+		<div class="back">
+			<section id="about" aria-labelledby="about-title">
+				<div class="section-head">
+					<h2 id="about-title">About</h2>
+				</div>
+
+				<div class="about">
+					<div>
+						<h3>This list</h3>
+						<p>This site is a work in progress with much more functionality to come. Including filtering and categorising based on schema attributes and user experience levels etc.</p>
+						<p>We are currently collecting the full details of all the wallets as per this
+							<a href="https://github.com/selfdriven-octo/cardano-wallets/tree/main/data/" target="_blank" rel="noopener">schema</a>.
+							The JSON data file will also be available as JSON-LD.</p>
+						<p>Data schema will be aligned with the wallet standards being worked on at
+							<a href="https://intersectmbo.org" target="_blank" rel="noopener">IntersectMBO</a>.</p>
+						<p>Once the wallet data has been collected, we will focus on a full look-and-feel creative update for the website - see Catalyst Proposal.</p>
+					</div>
+
+					<div>
+						<h3>Add or update</h3>
+						<p><strong>If you are the developer of a wallet</strong> please do a PR on the JSON data @
+							<a href="https://github.com/selfdriven-octo/cardano-wallets/blob/main/data/cardano-wallets.json" target="_blank" rel="noopener">cardano-wallets.json</a>
+							and update your section.</p>
+						<p><strong>If you are a news content provider</strong> please do a PR on the JSON data @
+							<a href="https://github.com/selfdriven-octo/cardano-wallets/blob/main/data/cardano-wallets-news.json" target="_blank" rel="noopener">cardano-wallets-news.json</a>
+							and add any news.</p>
+						<p><a href="https://github.com/selfdriven-octo/cardano-wallets/tree/main/data/" target="_blank" rel="noopener">Cardano Wallet Data &amp; Schema (JSON)</a> [Shared as CC0]</p>
+						<p>Please send all feedback as an Issue @
+							<a href="https://github.com/selfdriven-octo/cardano-wallets/issues" target="_blank" rel="noopener">github.com/selfdriven-octo/cardano-wallets/issues</a></p>
+					</div>
+
+					<div>
+						<h3>Resources</h3>
+						<ul class="links" role="list">
+							<li><a href="https://selfdriven.support/guides/getting-on-chain" target="_blank" rel="noopener">Getting On-Chain Guide</a></li>
+							<li><a href="https://docs.cardano.org/cardano-testnet/tools/faucet/" target="_blank" rel="noopener">Cardano Test ADA Faucet</a></li>
+							<li>There is also a list of well-known wallets @ <a href="https://cardano-community.github.io/support-faq/Wallets/list/" target="_blank" rel="noopener">cardano-community.github.io</a>.</li>
+							<li>We are also working on <a href="https://cardano.ninja" target="_blank" rel="noopener">Cardano.Ninja</a>.</li>
+						</ul>
+
+						<h3>Related sites</h3>
+						<ul class="links related" role="list">
+							<li><span>Cardano Ninja</span> <a href="https://cardano.ninja" target="_blank" rel="noopener">cardano.ninja</a></li>
+							<li><span>Cardano Build</span> <a href="https://cardano.build" target="_blank" rel="noopener">cardano.build</a></li>
+							<li><span>Cardano Events</span> <a href="https://cardano.events" target="_blank" rel="noopener">cardano.events</a></li>
+							<li><span>CardanoShield</span> <a href="https://cardanoshield.com" target="_blank" rel="noopener">CardanoShield.com</a></li>
+						</ul>
+					</div>
+				</div>
+			</section>
+
+			<div class="credits">
+				<div class="credits-who">
+					<p>A Cardano Community Project<br>
+						Supported by <a href="https://selfdriven.foundation/about/octo" target="_blank" rel="noopener">selfdrivenOcto</a>
+						&amp; <a href="https://dsociety.io" target="_blank" rel="noopener">Turlia</a></p>
+					<a class="credits-logo" href="https://selfdriven.foundation" target="_blank" rel="noopener">
+						<img src="images/selfdriven-2-logo-words-orange-transparent-header.png" alt="selfdriven" width="1140" height="190" loading="lazy">
+					</a>
+				</div>
+
+				<div class="credits-version">
+					<p>Version 1.0.0</p>
+					<a class="button" href="https://energy.selfdriven.foundation/cardano-catalyst/" target="_blank" rel="noopener">
+						Latest Catalyst Proposal To Upgrade This Website
+						<svg class="icon icon-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16.5 7.5M9.5 7.5h7v7"/></svg>
+					</a>
+				</div>
+			</div>
+		</div>
+	</footer>
+
+	<script src="js/2182.cardano.wallets-3.0.0.js" defer></script>
+</body>
+
+</html>
