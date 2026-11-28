@@ -261,8 +261,7 @@
                     "caption": "Brave",
                     "summary": "The secure, built-in crypto wallet that supercharges your browser for Web3. It is a non-custodial wallet, so you have complete control over your private keys.",
                     "description": [
-                        "Built-in Brave Browser Wallet",
-                        "!! As of OCT2025 it only supports ADA. Other native tokens are not supported. Support for native tokens is being worked on by Brave."
+                        "Built-in Brave Browser Wallet"
                     ],
                     "images": {
                         "icon": "brave.icon.svg"
@@ -300,7 +299,7 @@
                     "images": {
                         "icon": "daedalus.icon.svg"
                     },
-                    "url": "https://daedalus.io",
+                    "url": "https://daedaluswallet.io",
                     "user-experiences": ["experienced-cardano-user"],
                     "_dataprocessingstatus": "incomplete"
                 },
@@ -532,22 +531,8 @@
                     "images": {
                         "icon": "ledger.icon.svg"
                     },
-                    "url": "https://www.ledger.com/ledger-live",
+                    "url": "https://shop.ledger.com/pages/ledger-wallet",
                     "user-experiences": ["using-it-for-real", "experienced-cardano-user"],
-                    "_dataprocessingstatus": "incomplete"
-                },
-                {
-                    "name": "mantium",
-                    "caption": "Mantium",
-                    "summary": "Mantium is a mobile wallet that is available for iOS and Android devices. It is a non-custodial wallet, so you have complete control over your private keys.",
-                    "description": [
-                        "Mobile (iOS)"
-                    ],
-                    "images": {
-                        "icon": "mantium.icon.svg"
-                    },
-                    "url": "https://www.mantium.app",
-                    "user-experiences": ["getting-started", "using-it-for-real", "experienced-cardano-user"],
                     "_dataprocessingstatus": "incomplete"
                 },
                 {
@@ -564,22 +549,6 @@
                     "url": "https://nu.fi/",
                     "standards": ["cip-30", "cip-95"],
                     "user-experiences": ["using-it-for-real", "experienced-cardano-user", "dgov", "defi"],
-                    "_dataprocessingstatus": "incomplete"
-                },
-                {
-                    "name": "poki",
-                    "caption": "Poki",
-                    "summary": "",
-                    "description": [
-                        "Chrome-based Browsers (Extension)",
-                        "Mobile (Android & iOS)",
-                        "Portfolio Tracker"
-                    ],
-                    "images": {
-                        "icon": "poki.icon.svg"
-                    },
-                    "url": "https://www.getpoki.com",
-                    "user-experiences": ["using-it-for-real", "experienced-cardano-user", "art-nfts"],
                     "_dataprocessingstatus": "incomplete"
                 },
                 {

@@ -107,8 +107,9 @@ Type: Atkinson Hyperlegible Next for everything, Atkinson Hyperlegible Mono for 
 - Do not remove the `clip-path` on `.deck`. Without it sunk cards show beside and below the pocket on tablets and phones, where the pocket is shorter than a card.
 - Do not animate list changes with the View Transitions API. While a transition runs the page ignores clicks, and a second filter ticked quickly after the first was lost in testing.
 - In the fan, each card overlaps the one before it, so only the left strip of a card is visible and clickable until it is lifted. The icon sits top-left for that reason.
-- The fan loads every icon up front, including the heavy ones (tangem 216 KB, mantium 186 KB, daedalus 177 KB). Run them through svgo if page weight matters.
-- Six wallets have black icons (Keystone, Ledger, Poki, Tangem, Trezor, Vespr), so six cards are black. That is their branding, not a missing colour.
+- The fan loads every icon up front, including the heavy ones (tangem 216 KB, daedalus 177 KB, eternl 86 KB). Run them through svgo if page weight matters.
+- Five wallets have black icons (Keystone, Ledger, Tangem, Trezor, Vespr), so five cards are black. That is their branding, not a missing colour.
+- Poki and Mantium were removed from the data on 2026-11-28: getpoki.com had lapsed to a parked domain for sale, and Mantium's App Store listing was gone. Their icons and `CARDS` entries remain, unused. Re-check every listed link from time to time: a lapsed domain is a phishing risk on a site that tells people to trust its links.
 - Keystone's `url` has a leading space in the data; `safeUrl()` trims it.
 - `data/cardano-wallets-news.json` has one duplicated entry (Begin Wallet Overview, 24MAR2024). The page hides the repeat; the data still has it.
 - v1 mixed `selfdriven-foundation` and `selfdriven-octo` in its GitHub links. v3 uses `selfdriven-octo` throughout; both cloned to the same commit on 2026-11-28.
