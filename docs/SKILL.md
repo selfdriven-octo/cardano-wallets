@@ -16,14 +16,14 @@ The page is a card holder. A stitched Cardano-blue pocket holds the headline, wi
 | Path | Purpose |
 |---|---|
 | `docs/index.html` | Page shell and all static copy (Protect yourself, About, credits). |
-| `docs/css/2182.style-3.0.0.css` | All styling. Tokens in `:root`, then layout top to bottom. No framework. |
-| `docs/js/2182.cardano.wallets-3.0.0.js` | Fetch, search, filters, the fan of cards, card colours, news, theme toggle. No libraries. |
+| `docs/css/2182.style-3.1.0.css` | All styling. Tokens in `:root`, then layout top to bottom. No framework. |
+| `docs/js/2182.cardano.wallets-3.1.0.js` | Fetch, search, filters, the fan of cards, card colours, news, theme toggle. No libraries. |
 | `docs/fonts/atkinson-hyperlegible-{next,mono}-var.woff2` | Self-hosted variable fonts, latin subset, with their OFL texts alongside. |
 | `docs/images/svg/*.icon.svg` | Wallet icons, named by `images.icon` in the data. `blank.icon.svg` is the fallback. |
 | `docs/classic.html` | The previous Landkit page (noindex), kept for reference and rollback. |
 | `data/cardano-wallets.json`, `data/cardano-wallets-news.json` | Source of truth, CC0. Read at runtime from raw.githubusercontent.com (`main`), so a data PR goes live without touching `docs/`. |
 
-Only `classic.html` still uses `docs/css/landkit*`, `entityos*`, `mapbox-gl*`, `2182.style-2.0.0.css`, `2032.style-1.0.0.css`, every script in `docs/js/` other than the 3.0.0 one, and `docs/fonts/HKGroteskPro*` / `Feather.ttf`. Delete them together with `classic.html` when it is no longer wanted.
+Only `classic.html` still uses `docs/css/landkit*`, `entityos*`, `mapbox-gl*`, `2182.style-2.0.0.css`, `2032.style-1.0.0.css`, every script in `docs/js/` other than the 3.1.0 one, and `docs/fonts/HKGroteskPro*` / `Feather.ttf`. Delete them together with `classic.html` when it is no longer wanted. The 3.0.0 stylesheet and script are superseded by 3.1.0 and nothing loads them; delete them once 3.1.0 is live.
 
 Local preview: `cd docs && python3 -m http.server 8000`.
 
@@ -40,7 +40,7 @@ Local preview: `cd docs && python3 -m http.server 8000`.
 
 ## Data to page
 
-Wallet fields rendered: `name`, `caption`, `url`, `images.icon`, `description[]`, `statuses[]`, `user-experiences[]`. `summary` and the schema attributes (`ui-sizes`, `user-agents`, `standards` and so on) are not rendered yet.
+Wallet fields rendered or filtered on: `name`, `caption`, `url`, `images.icon`, `description[]`, `statuses[]`, `user-experiences[]`, `networks[]`. `summary` and the schema attributes (`ui-sizes`, `user-agents`, `standards` and so on) are not rendered yet.
 
 | In the data | On the page |
 |---|---|
@@ -48,12 +48,14 @@ Wallet fields rendered: `name`, `caption`, `url`, `images.icon`, `description[]`
 | `statuses` includes `testing` | "Beta" flag on the card; hidden unless "Include beta wallets" is ticked |
 | `user-experiences` includes `keep-it-simple` | Shown by "Keep it simple, I'm new to Cardano!" |
 | `user-experiences` includes `dgov` | Shown by "dGov compatible" |
+| `networks` includes `midnight` | Shown by "Supports Midnight"; ticking it also shows a line saying what that means |
 | `window.cardano[name]` exists | "Installed in this browser" flag |
 
 - Search is a case-insensitive substring match on `name`, `caption` and the `description` lines.
 - Installed-wallet detection only reads `window.cardano`; it never calls `enable()`. Aliases: `eternl` also matches `ccvault`, `typhon` also matches `typhoncip30`. It runs on every render and once more 2 seconds after load, because extensions can inject late.
 - When a search matches only beta wallets, the empty state says so and offers "Include beta wallets".
-- With no search text and neither narrowing filter ticked, the list ends on a dashed "Your wallet here" slot that links to `cardano-wallets.json` on GitHub.
+- With no search text and no narrowing filter ticked, the list ends on a dashed "Your wallet here" slot that links to `cardano-wallets.json` on GitHub.
+- `networks: ["midnight"]` means the wallet has its own Midnight wallet on Midnight mainnet: Midnight addresses, DUST and shielded transactions. Holding NIGHT as a Cardano native token does not count, because any wallet that shows Cardano tokens does that. A wallet marked this way also gets a plain `description` line ("Midnight Network (Browser Extension)"), which is what appears under its card and what search matches; the page adds no flag of its own.
 - News: `date` is `DDMMMYYYY` (`24APR2024`) and is shown as `24 Apr 2024`; `type: youtube` adds a "Video" label; entries with the same date, url and description are shown once.
 
 ## Card colours
@@ -74,6 +76,7 @@ A wallet with no entry still gets a colour: when its icon loads, `sampleIcon()` 
 
 - `/#search-text:lace` fills the search box.
 - `/#experience:keep-it-simple` and `/#experience:dgov` tick the matching filter. (v2 parsed these but never applied them.)
+- `/#network:midnight` ticks "Supports Midnight".
 - `/#wallet-lace` scrolls to one wallet's card once the list has loaded.
 - A path ending `/next` reads `data/cardano-wallets-next.json`. That file does not exist yet, and Pages needs a `docs/next.html` copy of the page to serve the path.
 - `window.cardanoWalletsData = { wallets: {...}, news: {...} }`, set before the script runs, is used instead of fetching. It exists for offline previews and would also carry an embedded snapshot if one is wanted later.
@@ -99,7 +102,7 @@ Type: Atkinson Hyperlegible Next for everything, Atkinson Hyperlegible Mono for 
 - The Cardano logo is the official PNG; dark mode turns it white with a CSS filter. Do not redraw it.
 - A card is 1.62:1 with a 1.25rem radius, a soft sheen across its top-left corner and a shadow in its own colour (`--card-glow`). Below 48rem it becomes a banner: icon, then name over address.
 - Motion: the deal on load, cards sinking and re-spacing as filters change, a card lifting out of the fan on hover, a list card leaning on hover (odd cards left, even cards right). All of it is off under `prefers-reduced-motion`.
-- Breakpoints: below 76rem the filters take their own row; below 53rem the filter labels switch to their short forms ("Keep it simple!", "dGov", "Show beta"); below 48rem cards become banners and news rows stack. Both label forms live in `index.html`.
+- Toolbar: search and count on the first row, the four filters on the second, at every width (four long labels never fit beside the search). Breakpoints: below 68rem the filter labels switch to their short forms ("Keep it simple!", "dGov", "Midnight", "Show beta"); below 48rem cards become banners, news rows stack and the filter row scrolls sideways. Both label forms live in `index.html`. A fifth filter will need the 68rem figure measured again.
 
 ## Gotchas
 
@@ -110,6 +113,7 @@ Type: Atkinson Hyperlegible Next for everything, Atkinson Hyperlegible Mono for 
 - The fan loads every icon up front, including the heavy ones (tangem 216 KB, daedalus 177 KB, eternl 86 KB). Run them through svgo if page weight matters.
 - Five wallets have black icons (Keystone, Ledger, Tangem, Trezor, Vespr), so five cards are black. That is their branding, not a missing colour.
 - Poki and Mantium were removed from the data on 2026-11-28: getpoki.com had lapsed to a parked domain for sale, and Mantium's App Store listing was gone. Their icons and `CARDS` entries remain, unused. Re-check every listed link from time to time: a lapsed domain is a phishing risk on a site that tells people to trust its links.
+- Midnight support was checked on 2026-12-04 against midnight.network (FAQ, ecosystem catalog, community wallet docs) and each wallet's own pages. Marked: Lace (Chrome and Edge extension; its mobile apps have no Midnight wallet) and GeroWallet (extension, mainnet since 2.7.0 on 2026-08-19, needs 2.8 or later since Midnight's ledger 9 upgrade on 2026-11-06). Not marked: NuFi, Vespr, Begin and Keystone are Midnight partners in the catalog, but none shows a live Midnight wallet on its own site (NuFi said "soon" in July 2026); Eternl, Typhon, Tangem, Trezor, Ledger and Brave only handle NIGHT as a token or handled the Glacier Drop claim. Midnight's FAQ says hardware wallets are not supported on Midnight yet. Re-check when any of these ships.
 - Keystone's `url` has a leading space in the data; `safeUrl()` trims it.
 - `data/cardano-wallets-news.json` has one duplicated entry (Begin Wallet Overview, 24MAR2024). The page hides the repeat; the data still has it.
 - v1 mixed `selfdriven-foundation` and `selfdriven-octo` in its GitHub links. v3 uses `selfdriven-octo` throughout; both cloned to the same commit on 2026-11-28.

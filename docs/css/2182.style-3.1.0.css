@@ -1,5 +1,5 @@
 /*
-	cardanowallets.io 3.0.0  "a wallet full of wallets"
+	cardanowallets.io 3.1.0  "a wallet full of wallets"
 	No framework. Tokens first, then layout top to bottom.
 
 	The idea: the page is a card holder. A stitched Cardano-blue pocket with the wallets
@@ -591,9 +591,12 @@ a:hover {
 	display: none;
 }
 
+/* Four filters do not fit beside the search at any width, so they always take the second line. */
 .filters {
 	display: flex;
 	flex-wrap: wrap;
+	order: 3;
+	flex: 1 0 100%;
 	gap: 0.5rem;
 }
 
@@ -1242,17 +1245,10 @@ h2 {
 	font-weight: 700;
 }
 
-/* ---------- Narrower than one toolbar row: filters take their own line ---------- */
+/* ---------- Narrower screens ---------- */
 
-@media (max-width: 75.99rem) {
-	.filters {
-		order: 3;
-		flex: 1 0 100%;
-	}
-}
-
-/* Short filter labels a little before the phone layout, so three chips still fit on one line. */
-@media (max-width: 53rem) {
+/* Short filter labels wherever the four long ones would no longer fit on one line. */
+@media (max-width: 67.99rem) {
 	.chip .long {
 		display: none;
 	}

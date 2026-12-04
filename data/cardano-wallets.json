@@ -221,6 +221,12 @@
                     "art-nfts": {
                         "description": "Art NFT collections etc"
                     }
+                },
+                "networks": {
+                    "midnight": {
+                        "description": "Midnight Network",
+                        "comments": "The wallet has its own Midnight wallet on Midnight mainnet: Midnight addresses, DUST and shielded transactions. Holding NIGHT as a Cardano native token does not count."
+                    }
                 }
             },
             "data": [
@@ -397,7 +403,8 @@
                     "description": [
                         "Chrome-based Browsers",
                         "Mobile (Android & iOS)",
-                        "CardanoShield Compatible"
+                        "CardanoShield Compatible",
+                        "Midnight Network (Browser Extension)"
                     ],
                     "images": {
                         "icon": "gerowallet.icon.svg"
@@ -405,6 +412,7 @@
                     "url": "https://gerowallet.io/",
                     "user-experiences": ["getting-started", "using-it-for-real", "experienced-cardano-user", "defi"],
                     "standards": ["cip-30", "cardano-shield"],
+                    "networks": ["midnight"],
                     "_dataprocessingstatus": "incomplete"
                 },
                 {
@@ -460,13 +468,15 @@
                     "summary": "Lace is a non-custodial wallet, so you have complete control over your private keys",
                     "description": [
                         "Chrome-based Browsers",
-                        "dGov Compatible"
+                        "dGov Compatible",
+                        "Midnight Network (Browser Extension)"
                     ],
                     "images": {
                         "icon": "lace.icon.svg"
                     },
                     "url": "https://lace.io",
                     "user-experiences": ["keep-it-simple", "getting-started", "using-it-for-real", "experienced-cardano-user", "dgov"],
+                    "networks": ["midnight"],
                     "ui-sizes": [
                         "small",
                         "medium",

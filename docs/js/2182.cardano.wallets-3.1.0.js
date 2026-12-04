@@ -1,5 +1,5 @@
 /*
-	cardanowallets.io 3.0.0
+	cardanowallets.io 3.1.0
 	No libraries. Reads the same JSON as 2.x:
 	  data/cardano-wallets.json       -> cardano.wallets.data[]
 	  data/cardano-wallets-news.json  -> cardano.wallets.news.data[]
@@ -81,12 +81,13 @@
 		text: '',
 		simple: false,
 		dgov: false,
+		midnight: false,
 		beta: false
 	};
 
 	var el = {};
-	['wallet-tools', 'wallet-search', 'filter-simple', 'filter-dgov', 'filter-beta', 'wallet-count',
-		'wallet-list', 'wallet-empty', 'wallet-empty-text', 'wallet-include-beta', 'wallet-clear',
+	['wallet-tools', 'wallet-search', 'filter-simple', 'filter-dgov', 'filter-midnight', 'filter-beta', 'wallet-count',
+		'wallet-midnight-hint', 'wallet-list', 'wallet-empty', 'wallet-empty-text', 'wallet-include-beta', 'wallet-clear',
 		'wallet-error', 'wallet-retry', 'wallet-news-view', 'news-suggest', 'news-suggest-toggle',
 		'theme-toggle', 'wallet-deck', 'wallet-sticker'].forEach(function (id) { el[id] = document.getElementById(id); });
 
@@ -306,6 +307,7 @@
 		if (!ignoreBeta && !state.beta && has(wallet.statuses, 'testing')) { return false; }
 		if (state.simple && !has(wallet['user-experiences'], 'keep-it-simple')) { return false; }
 		if (state.dgov && !has(wallet['user-experiences'], 'dgov')) { return false; }
+		if (state.midnight && !has(wallet.networks, 'midnight')) { return false; }
 
 		return true;
 	}
@@ -438,12 +440,15 @@
 		shown.forEach(function (wallet) { wallet._installed = isInstalled(wallet); });
 
 		/* With nothing narrowing the list, the row ends on an empty slot for a wallet that is not here yet. */
-		var open = (!state.text && !state.simple && !state.dgov);
+		var open = (!state.text && !state.simple && !state.dgov && !state.midnight);
 
 		el['wallet-list'].innerHTML = shown.map(tile).join('') + (open ? ADD_SLOT : '');
 		el['wallet-list'].removeAttribute('aria-busy');
 		el['wallet-list'].hidden = (shown.length === 0);
 		el['wallet-error'].hidden = true;
+
+		/* "Midnight" needs saying what it means: every Cardano wallet can hold NIGHT as a token. */
+		el['wallet-midnight-hint'].hidden = !state.midnight;
 
 		el['wallet-count'].textContent = shown.length + (shown.length === 1 ? ' wallet' : ' wallets');
 
@@ -472,6 +477,7 @@
 		el['wallet-search'].value = state.text;
 		el['filter-simple'].checked = state.simple;
 		el['filter-dgov'].checked = state.dgov;
+		el['filter-midnight'].checked = state.midnight;
 		el['filter-beta'].checked = state.beta;
 	}
 
@@ -606,6 +612,7 @@
 		#search-text:lace           fills the search box
 		#experience:keep-it-simple  ticks "Keep it simple"
 		#experience:dgov            ticks "dGov compatible"
+		#network:midnight           ticks "Supports Midnight"
 		#wallet-lace                jumps to one wallet's card
 	*/
 	function readHash()
@@ -622,6 +629,8 @@
 			if (experience === 'keep-it-simple') { state.simple = true; }
 			if (experience === 'dgov') { state.dgov = true; }
 		}
+
+		if (hash.indexOf('network:') === 0 && hash.slice(8).trim().toLowerCase() === 'midnight') { state.midnight = true; }
 	}
 
 	/* ---------- Events ---------- */
@@ -634,7 +643,7 @@
 		render();
 	});
 
-	[['filter-simple', 'simple'], ['filter-dgov', 'dgov'], ['filter-beta', 'beta']].forEach(function (pair)
+	[['filter-simple', 'simple'], ['filter-dgov', 'dgov'], ['filter-midnight', 'midnight'], ['filter-beta', 'beta']].forEach(function (pair)
 	{
 		el[pair[0]].addEventListener('change', function ()
 		{
@@ -648,6 +657,7 @@
 		state.text = '';
 		state.simple = false;
 		state.dgov = false;
+		state.midnight = false;
 		state.beta = false;
 		syncControls();
 		render();

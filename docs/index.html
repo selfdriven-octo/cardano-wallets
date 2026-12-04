@@ -22,7 +22,7 @@
 	<link rel="apple-touch-icon" href="images/cardano.png">
 
 	<link rel="preload" href="fonts/atkinson-hyperlegible-next-var.woff2" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="css/2182.style-3.0.0.css">
+	<link rel="stylesheet" href="css/2182.style-3.1.0.css">
 
 	<script>
 		/* Apply a saved theme before first paint. No saved theme = follow the device. */
@@ -88,17 +88,22 @@
 							<input type="checkbox" id="filter-dgov">
 							<span class="chip-face"><span class="long">dGov compatible</span><span class="short">dGov</span></span>
 						</label>
+						<label class="chip" title="Wallets with their own Midnight wallet">
+							<input type="checkbox" id="filter-midnight">
+							<span class="chip-face"><span class="long">Supports Midnight</span><span class="short">Midnight</span></span>
+						</label>
 						<label class="chip" title="Wallets seeking community testing">
 							<input type="checkbox" id="filter-beta">
 							<span class="chip-face"><span class="long">Include beta wallets</span><span class="short">Show beta</span></span>
 						</label>
 					</fieldset>
 
-					<output class="count" id="wallet-count" for="wallet-search filter-simple filter-dgov filter-beta"></output>
+					<output class="count" id="wallet-count" for="wallet-search filter-simple filter-dgov filter-midnight filter-beta"></output>
 				</form>
 			</div>
 
 			<div class="wrap">
+				<p class="hint" id="wallet-midnight-hint" hidden>These wallets have their own Midnight wallet, with Midnight addresses, DUST and shielded transactions. NIGHT held on Cardano is a Cardano native token, so a wallet does not need Midnight support to hold it.</p>
 				<p class="hint">The address under each name is where its link goes. Check it before you install anything.</p>
 
 				<ul class="grid" id="wallet-list" role="list" aria-busy="true">
@@ -273,7 +278,7 @@
 		</div>
 	</footer>
 
-	<script src="js/2182.cardano.wallets-3.0.0.js" defer></script>
+	<script src="js/2182.cardano.wallets-3.1.0.js" defer></script>
 </body>
 
 </html>
