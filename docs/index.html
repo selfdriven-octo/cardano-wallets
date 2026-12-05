@@ -22,7 +22,7 @@
 	<link rel="apple-touch-icon" href="images/cardano.png">
 
 	<link rel="preload" href="fonts/atkinson-hyperlegible-next-var.woff2" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="css/2182.style-3.1.0.css">
+	<link rel="stylesheet" href="css/2182.style-3.2.0.css">
 
 	<script>
 		/* Apply a saved theme before first paint. No saved theme = follow the device. */
@@ -278,7 +278,23 @@
 		</div>
 	</footer>
 
-	<script src="js/2182.cardano.wallets-3.1.0.js" defer></script>
+	<!-- What an installed wallet holds. Opened by the "i" beside "Installed in this browser". -->
+	<dialog class="slip" id="wallet-assets" aria-labelledby="assets-title">
+		<div class="slip-head" id="assets-head">
+			<span class="app"><img id="assets-icon" src="images/svg/blank.icon.svg" alt="" width="40" height="40"></span>
+			<div>
+				<h2 id="assets-title">Wallet</h2>
+				<p class="slip-host" id="assets-host"></p>
+			</div>
+			<button class="slip-close" type="button" data-close aria-label="Close">
+				<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+			</button>
+		</div>
+		<div class="slip-body" id="assets-body" aria-live="polite"></div>
+		<p class="slip-foot">Read in your browser, straight from the wallet. Nothing is sent anywhere, and this page never asks you to sign. To disconnect, remove this site from the wallet's connected sites.</p>
+	</dialog>
+
+	<script src="js/2182.cardano.wallets-3.2.0.js" defer></script>
 </body>
 
 </html>
