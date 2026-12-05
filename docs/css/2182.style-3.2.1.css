@@ -1,0 +1,1864 @@
+/*
+	cardanowallets.io 3.2.1  "a wallet full of wallets"
+	No framework. Tokens first, then layout top to bottom.
+
+	The idea: the page is a card holder. A stitched Cardano-blue pocket with the wallets
+	fanned out of it, every wallet a card in its own brand colour, the safety rules on
+	hazard yellow, and a second stitched panel closing the page.
+*/
+
+@font-face {
+	font-family: "Atkinson Hyperlegible Next";
+	src: url("../fonts/atkinson-hyperlegible-next-var.woff2") format("woff2");
+	font-weight: 200 800;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Atkinson Hyperlegible Mono";
+	src: url("../fonts/atkinson-hyperlegible-mono-var.woff2") format("woff2");
+	font-weight: 200 800;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* ---------- Tokens ---------- */
+
+:root {
+	color-scheme: light;
+
+	--ground: #f4f6fb;
+	--surface: #ffffff;
+	--ink: #070b22;
+	--ink-2: #47537a;
+	--line: #d5dcec;
+	--line-strong: #aab6d6;
+	--control-line: #7686b6;    /* 3:1 on ground and surface: borders that define a control */
+
+	--blue: #0033ad;            /* Cardano blue: links, focus, ticked filters */
+	--blue-wash: #e3eafa;
+	--on-blue: #ffffff;
+
+	--pocket: #0033ad;          /* the two stitched panels */
+	--pocket-ink: #ffffff;
+	--pocket-ink-2: #d1d9ef;
+	--stitch: rgba(255, 255, 255, 0.42);
+
+	--yellow: #ffd21f;          /* hazard yellow: the safety rules, the count sticker */
+	--hazard-ink: #070b22;
+	--hazard-ink-2: #3d3608;
+
+	--card-edge: rgba(7, 11, 34, 0.1);   /* hairline round every card; light in dark mode so black cards keep an edge */
+	--card-ink-dark: #070b22;   /* lettering on light brand colours */
+	--card-ink-light: #ffffff;  /* lettering on dark brand colours */
+
+	--ok: #0a7650;
+	--ok-wash: #ddf3e9;
+	--warn: #855000;
+	--warn-wash: #fff1cc;
+
+	--app: #ffffff;             /* icon tile stays white in both themes */
+	--logo-filter: none;
+
+	--sans: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	--mono: "Atkinson Hyperlegible Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+	--wrap: 77.5rem;
+	--gutter: clamp(1.125rem, 4vw, 3.5rem);
+	--panel-radius: clamp(1.75rem, 3.4vw, 2.75rem);
+	--spring: cubic-bezier(0.2, 0.9, 0.25, 1.25);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		color-scheme: dark;
+
+		--ground: #050916;
+		--surface: #0c1330;
+		--ink: #eef1ff;
+		--ink-2: #a9b3d6;
+		--line: #222c58;
+		--line-strong: #3b4882;
+		--control-line: #5468b0;
+
+		--blue: #9db8ff;
+		--blue-wash: #141f48;
+		--on-blue: #06102e;
+
+		--pocket: #0b3cc4;
+		--card-edge: rgba(255, 255, 255, 0.16);
+
+		--ok: #63d6a6;
+		--ok-wash: #0d3526;
+		--warn: #ffcf70;
+		--warn-wash: #33270a;
+
+		--logo-filter: brightness(0) invert(1);
+	}
+}
+
+:root[data-theme="dark"] {
+	color-scheme: dark;
+
+	--ground: #050916;
+	--surface: #0c1330;
+	--ink: #eef1ff;
+	--ink-2: #a9b3d6;
+	--line: #222c58;
+	--line-strong: #3b4882;
+	--control-line: #5468b0;
+
+	--blue: #9db8ff;
+	--blue-wash: #141f48;
+	--on-blue: #06102e;
+
+	--pocket: #0b3cc4;
+	--card-edge: rgba(255, 255, 255, 0.16);
+
+	--ok: #63d6a6;
+	--ok-wash: #0d3526;
+	--warn: #ffcf70;
+	--warn-wash: #33270a;
+
+	--logo-filter: brightness(0) invert(1);
+}
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	background: var(--ground);
+	color: var(--ink);
+	font-family: var(--sans);
+	font-size: 1.0625rem;
+	line-height: 1.5;
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+	overflow-x: clip;
+}
+
+h1, h2, h3, p, ul, ol, fieldset {
+	margin: 0;
+	padding: 0;
+}
+
+ul, ol {
+	list-style: none;
+}
+
+fieldset {
+	border: 0;
+	min-width: 0;
+}
+
+img, svg {
+	display: block;
+}
+
+a {
+	color: var(--blue);
+	text-decoration-thickness: 0.08em;
+	text-underline-offset: 0.18em;
+}
+
+a:hover {
+	text-decoration-thickness: 0.14em;
+}
+
+:focus-visible {
+	outline: 3px solid var(--blue);
+	outline-offset: 3px;
+	border-radius: 0.375rem;
+}
+
+[hidden] {
+	display: none !important;
+}
+
+.vh {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+.wrap {
+	width: 100%;
+	max-width: calc(var(--wrap) + 2 * var(--gutter));
+	margin-inline: auto;
+	padding-inline: var(--gutter);
+}
+
+.skip {
+	position: absolute;
+	left: var(--gutter);
+	top: -4rem;
+	z-index: 30;
+	padding: 0.625rem 1rem;
+	border-radius: 0.625rem;
+	background: var(--blue);
+	color: var(--on-blue);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.skip:focus {
+	top: 0.75rem;
+}
+
+.icon {
+	width: 1.25rem;
+	height: 1.25rem;
+	flex: none;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.9;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+/* The wallet's own icon, always on a white rounded tile. */
+.app {
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 3.25rem;
+	height: 3.25rem;
+	border-radius: 0.875rem;
+	background: var(--app);
+	box-shadow: 0 0 0 1px rgba(7, 11, 34, 0.08);
+	overflow: hidden;
+}
+
+.app img {
+	width: 2.5rem;
+	height: 2.5rem;
+	object-fit: contain;
+	border-radius: 0.5rem;
+}
+
+/* ---------- Top bar ---------- */
+
+.top-row {
+	display: flex;
+	align-items: center;
+	gap: 1.5rem;
+	padding-block: 1.5rem 0;
+}
+
+.brand {
+	display: block;
+	margin-right: auto;
+	border-radius: 0.375rem;
+}
+
+.brand img {
+	width: auto;
+	height: 1.75rem;
+	filter: var(--logo-filter);
+}
+
+.top-nav {
+	display: flex;
+	gap: clamp(1rem, 2.4vw, 2rem);
+}
+
+.top-nav a {
+	color: var(--ink);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.top-nav a:hover {
+	color: var(--blue);
+	text-decoration: underline;
+	text-decoration-thickness: 0.12em;
+}
+
+.icon-button {
+	display: grid;
+	place-items: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	padding: 0;
+	border: 1.5px solid var(--control-line);
+	border-radius: 50%;
+	background: var(--surface);
+	color: var(--ink);
+	cursor: pointer;
+}
+
+.icon-button:hover {
+	border-color: var(--blue);
+	color: var(--blue);
+}
+
+.icon-sun {
+	display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) .icon-sun { display: block; }
+	:root:not([data-theme="light"]) .icon-moon { display: none; }
+}
+
+:root[data-theme="dark"] .icon-sun { display: block; }
+:root[data-theme="dark"] .icon-moon { display: none; }
+
+/* ---------- Hero: the pocket and the cards in it ---------- */
+
+.hero {
+	position: relative;
+	padding-top: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+/*
+	Every wallet has a slot. Slots share the row equally, so the fan re-spaces itself
+	when cards drop out. A slot that is not "in" has no width and its card sinks.
+*/
+.deck {
+	--slot: 48px;               /* least room one card needs to show its icon */
+	--mini-w: 7.5rem;
+	--mini-h: 11.5rem;
+	--tuck: 2.75rem;            /* how much of a card sits inside the pocket */
+
+	position: relative;
+	z-index: 1;
+	display: flex;
+	justify-content: center;    /* sunk cards have no width, so the fan opens from the middle */
+	height: calc(var(--mini-h) + 2.25rem);
+	margin-bottom: calc(-1 * var(--tuck));
+	padding-inline: clamp(2.5rem, 6.5vw, 4.5rem);
+	/* Nothing shows below the deck's bottom edge, so a sunk card is gone, not peeking out under the pocket. */
+	clip-path: inset(-8rem -8rem 0 -8rem);
+}
+
+.slot {
+	position: relative;
+	flex: 0 1 0;
+	min-width: 0;
+	color: var(--card-ink, #fff);
+	text-decoration: none;
+	transition: flex-grow 0.45s cubic-bezier(0.3, 0.7, 0.2, 1);
+	-webkit-tap-highlight-color: transparent;
+}
+
+.slot.is-in {
+	flex-grow: 1;
+}
+
+.slot:hover {
+	z-index: 2;
+}
+
+.mini {
+	position: absolute;
+	left: 50%;
+	bottom: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	width: var(--mini-w);
+	height: var(--mini-h);
+	padding: 0.5rem;
+	border-radius: 0.875rem;
+	background: linear-gradient(135deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0) 46%), var(--card, var(--pocket));
+	box-shadow:
+		0 0 0 1px var(--card-edge),
+		-0.5rem 0.25rem 1rem -0.5rem rgba(7, 11, 34, 0.45);
+	transform-origin: 50% 100%;
+	transform: translateX(-50%) translateY(115%) rotate(0deg);
+	transition: transform 0.55s var(--spring);
+}
+
+.slot.is-in .mini {
+	transform: translateX(-50%) translateY(var(--y, 0px)) rotate(var(--r, 0deg));
+	transition-delay: calc(var(--j, 0) * 34ms);
+}
+
+.deck.is-dealt .slot .mini {
+	transition-delay: 0s;
+}
+
+.slot.is-in:hover .mini {
+	transform: translateX(-50%) translateY(calc(var(--y, 0px) - 2.5rem)) rotate(calc(var(--r, 0deg) * 0.25));
+}
+
+.mini .app {
+	width: 2.75rem;
+	height: 2.75rem;
+	border-radius: 0.6875rem;
+}
+
+.mini .app img {
+	width: 2.125rem;
+	height: 2.125rem;
+	border-radius: 0.4375rem;
+}
+
+/* A card's name shows once it is lifted clear of its neighbours. */
+.mini-name {
+	font-size: 0.9375rem;
+	font-weight: 800;
+	line-height: 1.1;
+	letter-spacing: -0.01em;
+	overflow-wrap: anywhere;
+	opacity: 0;
+	transition: opacity 0.2s;
+}
+
+.slot.is-in:hover .mini-name {
+	opacity: 1;
+}
+
+.pocket {
+	position: relative;
+	z-index: 2;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	align-items: last baseline;
+	column-gap: clamp(1.5rem, 4vw, 3.5rem);
+	row-gap: 0.875rem;
+	padding: clamp(2.25rem, 5vw, 3.75rem) clamp(1.75rem, 4.6vw, 3.75rem) clamp(2rem, 4.4vw, 3.25rem);
+	border-radius: var(--panel-radius);
+	background: var(--pocket);
+	color: var(--pocket-ink);
+	box-shadow:
+		0 -0.875rem 1.5rem -0.75rem rgba(3, 8, 36, 0.55),
+		0 1.75rem 2.75rem -1.75rem rgba(0, 51, 173, 0.55);
+}
+
+/* Stitching */
+.pocket::before,
+.back::before {
+	content: "";
+	position: absolute;
+	inset: 0.6875rem;
+	border: 2px dashed var(--stitch);
+	border-radius: calc(var(--panel-radius) - 0.6875rem);
+	pointer-events: none;
+}
+
+.pocket h1 {
+	margin-left: -0.035em;
+	font-size: clamp(4.5rem, 16vw, 12.5rem);
+	font-weight: 800;
+	line-height: 0.8;
+	letter-spacing: -0.045em;
+}
+
+.tagline {
+	max-width: 12em;
+	padding-bottom: 0.1em;
+	font-size: clamp(1.25rem, 2.3vw, 1.875rem);
+	font-weight: 500;
+	line-height: 1.18;
+	letter-spacing: -0.01em;
+	text-wrap: balance;
+}
+
+/* How many are on the table right now, stuck on like a price label. */
+.sticker {
+	position: absolute;
+	top: -1.5rem;
+	right: clamp(1.25rem, 5vw, 4rem);
+	z-index: 3;
+	display: grid;
+	place-content: center;
+	width: 6.25rem;
+	height: 6.25rem;
+	border-radius: 50%;
+	background: var(--yellow);
+	color: var(--hazard-ink);
+	text-align: center;
+	line-height: 1;
+	transform: rotate(11deg);
+	box-shadow: 0 0.5rem 1rem -0.5rem rgba(3, 8, 36, 0.6);
+}
+
+.sticker b {
+	display: block;
+	font-size: 2.5rem;
+	font-weight: 800;
+	letter-spacing: -0.04em;
+	font-variant-numeric: tabular-nums;
+}
+
+.sticker span {
+	display: block;
+	margin-top: 0.15rem;
+	font-size: 0.875rem;
+	font-weight: 700;
+}
+
+/* ---------- Search and filters ---------- */
+
+.tools {
+	position: sticky;
+	top: 0;
+	z-index: 10;
+	margin-top: clamp(0.75rem, 2vw, 1.5rem);
+	background: var(--ground);
+	background: color-mix(in srgb, var(--ground) 90%, transparent);
+	-webkit-backdrop-filter: blur(14px);
+	backdrop-filter: blur(14px);
+}
+
+.tools-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem 1rem;
+	padding-block: 0.75rem;
+}
+
+.search {
+	position: relative;
+	display: flex;
+	align-items: center;
+	flex: 1 1 17rem;
+	min-width: 0;
+	max-width: 26rem;
+}
+
+.search .icon {
+	position: absolute;
+	left: 1rem;
+	color: var(--ink-2);
+	pointer-events: none;
+}
+
+.search input {
+	width: 100%;
+	height: 3.25rem;
+	padding: 0 2.75rem 0 2.9rem;
+	border: 2px solid var(--ink);
+	border-radius: 999px;
+	background: var(--surface);
+	color: var(--ink);
+	font: inherit;
+	font-weight: 500;
+	appearance: none;
+	-webkit-appearance: none;
+}
+
+.search input::placeholder {
+	color: var(--ink-2);
+	opacity: 1;
+}
+
+.search input:focus-visible {
+	outline: 3px solid var(--blue);
+	outline-offset: 2px;
+	border-radius: 999px;
+}
+
+.search kbd {
+	position: absolute;
+	right: 1rem;
+	display: grid;
+	place-items: center;
+	width: 1.5rem;
+	height: 1.5rem;
+	border: 1px solid var(--line-strong);
+	border-radius: 0.375rem;
+	color: var(--ink-2);
+	font-family: var(--mono);
+	font-size: 0.8125rem;
+	pointer-events: none;
+}
+
+.search input:focus ~ kbd,
+.search input:not(:placeholder-shown) ~ kbd {
+	display: none;
+}
+
+/* Four filters do not fit beside the search at any width, so they always take the second line. */
+.filters {
+	display: flex;
+	flex-wrap: wrap;
+	order: 3;
+	flex: 1 0 100%;
+	gap: 0.5rem;
+}
+
+.chip {
+	position: relative;
+	display: block;
+	cursor: pointer;
+}
+
+.chip input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.chip-face {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	height: 2.75rem;
+	padding: 0 1rem 0 0.8rem;
+	border: 2px solid var(--ink);
+	border-radius: 999px;
+	background: var(--surface);
+	font-weight: 600;
+	white-space: nowrap;
+	user-select: none;
+}
+
+/* The box that becomes a tick: state never rests on colour alone. */
+.chip-face::before {
+	content: "";
+	flex: none;
+	width: 1rem;
+	height: 1rem;
+	border: 2px solid currentColor;
+	border-radius: 0.3rem;
+}
+
+.chip:hover .chip-face {
+	background: var(--blue-wash);
+}
+
+.chip input:checked + .chip-face {
+	border-color: var(--yellow);
+	background: var(--yellow);
+	color: var(--hazard-ink);
+}
+
+.chip input:checked + .chip-face::before {
+	border: 0;
+	border-radius: 0;
+	background: currentColor;
+	clip-path: polygon(14% 52%, 0 66%, 38% 100%, 100% 26%, 86% 12%, 38% 70%);
+}
+
+.chip input:focus-visible + .chip-face {
+	outline: 3px solid var(--blue);
+	outline-offset: 3px;
+}
+
+.chip .short {
+	display: none;
+}
+
+.count {
+	margin-left: auto;
+	color: var(--ink-2);
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+/* ---------- Wallet cards ---------- */
+
+.hint {
+	max-width: 44rem;
+	margin-block: 0.5rem 1.5rem;
+	color: var(--ink-2);
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 14.5rem), 1fr));
+	gap: 2rem 1.25rem;
+}
+
+.tile {
+	scroll-margin-top: 9.5rem;
+}
+
+/*
+	The card. --card is the wallet's brand colour (or gradient), --card-glow a flat
+	colour for the shadow, --card-ink whichever of the two inks reads best on it.
+*/
+.face {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	grid-template-rows: auto minmax(0.75rem, 1fr) auto auto;
+	aspect-ratio: 1.62;
+	padding: 1rem 1.125rem 1rem;
+	border-radius: 1.25rem;
+	background: linear-gradient(135deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0) 34%), var(--card, var(--pocket));
+	color: var(--card-ink, #fff);
+	box-shadow:
+		0 0 0 1px var(--card-edge),
+		0 1.25rem 1.5rem -1.125rem var(--card-glow, rgba(0, 51, 173, 0.8));
+}
+
+.face .app {
+	grid-area: 1 / 1;
+}
+
+.face .out {
+	grid-area: 1 / 2;
+	width: 1.5rem;
+	height: 1.5rem;
+	stroke-width: 2.2;
+}
+
+.face h2 {
+	grid-area: 3 / 1 / auto / -1;
+	font-size: 1.625rem;
+	font-weight: 800;
+	line-height: 1.08;
+	letter-spacing: -0.022em;
+}
+
+.face h2 a {
+	color: inherit;
+	text-decoration: none;
+}
+
+/* The whole card is the link target; the name is what gets announced. */
+.face h2 a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: 1.25rem;
+}
+
+/* Where the link goes, set like the number on a card. */
+.host {
+	grid-area: 4 / 1 / auto / -1;
+	margin-top: 0.3rem;
+	font-family: var(--mono);
+	font-size: 0.9375rem;
+	font-weight: 500;
+	line-height: 1.3;
+	letter-spacing: -0.01em;
+	overflow-wrap: anywhere;
+}
+
+.face .flag-beta {
+	grid-area: 1 / 1;
+	justify-self: end;
+	align-self: start;
+	margin-right: 0.5rem;
+}
+
+.tile:hover .face .out {
+	transform: translate(2px, -2px);
+}
+
+/*
+	Asks an installed wallet what it holds. It sits in the card's bottom right corner, opposite
+	the arrow, in the card's own lettering colour, and above the link that covers the card.
+*/
+.info {
+	position: absolute;
+	right: 0.875rem;
+	bottom: 0.8125rem;
+	z-index: 1;
+	display: grid;
+	place-items: center;
+	width: 1.875rem;
+	height: 1.875rem;
+	padding: 0;
+	border: 2px solid currentColor;
+	border-radius: 50%;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	font-size: 1rem;
+	font-weight: 800;
+	line-height: 1;
+	cursor: pointer;
+}
+
+/* A finger-sized target round a small button. */
+.info::after {
+	content: "";
+	position: absolute;
+	inset: -0.5rem;
+}
+
+.info:hover {
+	border-color: var(--card-ink, #fff);
+	background: var(--card-ink, #fff);
+	color: var(--card, var(--pocket));
+}
+
+.info:focus-visible {
+	outline: 3px solid var(--card-ink, #fff);
+	outline-offset: 3px;
+}
+
+/* The address keeps clear of it. */
+.face-ask .host {
+	padding-right: 2.5rem;
+}
+
+/* Keyboard focus rings the whole card where :has() exists; otherwise the name keeps its own ring. */
+@supports selector(:has(*)) {
+	.face:has(a:focus-visible) {
+		outline: 3px solid var(--blue);
+		outline-offset: 4px;
+	}
+
+	.face h2 a:focus-visible {
+		outline: none;
+	}
+}
+
+/* A card picked from the pocket. */
+.tile:target .face {
+	outline: 4px solid var(--yellow);
+	outline-offset: 4px;
+}
+
+.below {
+	padding: 0.875rem 0.25rem 0;
+}
+
+.flags {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.375rem;
+	margin-bottom: 0.625rem;
+}
+
+.flag {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.15rem 0.6rem;
+	border-radius: 999px;
+	font-size: 0.875rem;
+	font-weight: 700;
+	line-height: 1.4;
+}
+
+.flag-here {
+	background: var(--ok-wash);
+	color: var(--ok);
+}
+
+.flag-here::before {
+	content: "";
+	width: 0.5rem;
+	height: 0.5rem;
+	border-radius: 50%;
+	background: currentColor;
+}
+
+.flag-beta {
+	background: var(--card-ink-dark);
+	color: var(--yellow);
+}
+
+.facts {
+	color: var(--ink-2);
+	font-size: 0.9688rem;
+	line-height: 1.4;
+}
+
+.facts li + li {
+	margin-top: 0.25rem;
+}
+
+.note {
+	margin-top: 0.75rem;
+	padding: 0.5rem 0.75rem;
+	border-radius: 0.625rem;
+	background: var(--warn-wash);
+	color: var(--warn);
+	font-size: 0.9375rem;
+	line-height: 1.4;
+}
+
+/* The empty slot at the end of the row. */
+.face-add {
+	align-content: center;
+	justify-items: start;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: auto auto auto;
+	row-gap: 0.25rem;
+	border: 2px dashed var(--control-line);
+	background: none;
+	box-shadow: none;
+	color: var(--ink);
+	text-decoration: none;
+}
+
+.face-add:hover {
+	border-color: var(--blue);
+	color: var(--blue);
+}
+
+.face-add .plus {
+	display: grid;
+	place-items: center;
+	width: 3.25rem;
+	height: 3.25rem;
+	margin-bottom: 0.5rem;
+	border: 2px dashed currentColor;
+	border-radius: 0.875rem;
+	font-size: 1.75rem;
+	font-weight: 500;
+	line-height: 1;
+}
+
+.face-add b {
+	font-size: 1.375rem;
+	font-weight: 800;
+	line-height: 1.1;
+	letter-spacing: -0.02em;
+}
+
+.face-add span:last-child {
+	color: var(--ink-2);
+	font-size: 0.9688rem;
+	line-height: 1.35;
+}
+
+/* Loading placeholders */
+
+.tile.is-loading .face {
+	background: var(--blue-wash);
+	box-shadow: none;
+}
+
+.bar {
+	display: block;
+	height: 0.8rem;
+	margin-bottom: 0.7rem;
+	border-radius: 0.3rem;
+	background: var(--blue-wash);
+}
+
+.w40 { width: 40%; }
+.w55 { width: 55%; }
+.w70 { width: 70%; }
+
+/* Empty and error states */
+
+.state {
+	padding: 2rem 1.5rem;
+	border: 2px dashed var(--line-strong);
+	border-radius: 1.25rem;
+	text-align: center;
+}
+
+.state p {
+	max-width: 36rem;
+	margin-inline: auto;
+}
+
+.state-actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.625rem;
+	margin-top: 1rem;
+}
+
+.disclaimer {
+	max-width: 44rem;
+	margin-block: 2.25rem 0;
+	color: var(--ink-2);
+}
+
+.disclaimer strong {
+	color: var(--ink);
+	font-weight: 700;
+}
+
+/* ---------- What is in an installed wallet ----------
+	The wallet's own card, with a slip under it listing what it holds.
+*/
+
+.slip {
+	width: min(100% - 2rem, 27rem);
+	max-width: none;
+	max-height: min(100% - 2rem, 44rem);
+	padding: 0;
+	border: 0;
+	border-radius: 1.25rem;
+	background: var(--surface);
+	color: var(--ink);
+	box-shadow:
+		0 0 0 1px var(--card-edge),
+		0 2rem 4rem -1rem rgba(7, 11, 34, 0.55);
+	overflow: hidden;
+}
+
+.slip[open] {
+	display: flex;
+	flex-direction: column;
+}
+
+.slip::backdrop {
+	background: rgba(7, 11, 34, 0.62);
+	-webkit-backdrop-filter: blur(3px);
+	backdrop-filter: blur(3px);
+}
+
+.slip-head {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 0.875rem;
+	padding: 1rem 1rem 1rem 1.125rem;
+	background: linear-gradient(135deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0) 34%), var(--card, var(--pocket));
+	color: var(--card-ink, #fff);
+}
+
+.slip-head h2 {
+	font-size: 1.375rem;
+	font-weight: 800;
+	line-height: 1.1;
+	letter-spacing: -0.022em;
+	overflow-wrap: anywhere;
+}
+
+.slip-host {
+	margin-top: 0.2rem;
+	font-family: var(--mono);
+	font-size: 0.875rem;
+	font-weight: 500;
+	line-height: 1.3;
+	overflow-wrap: anywhere;
+}
+
+.slip-close {
+	display: grid;
+	place-items: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	padding: 0;
+	border: 2px solid currentColor;
+	border-radius: 50%;
+	background: transparent;
+	color: inherit;
+	cursor: pointer;
+}
+
+.slip-close:hover {
+	background: rgba(127, 127, 127, 0.28);
+}
+
+.slip-close:focus-visible {
+	outline: 3px solid currentColor;
+	outline-offset: 2px;
+}
+
+.slip-body {
+	flex: 1 1 auto;
+	min-height: 8.5rem;
+	padding: 1.25rem 1.25rem 1.125rem;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+
+/* The fold in the slip, stitched like the panels. */
+.slip-foot {
+	flex: none;
+	padding: 0.875rem 1.25rem 1rem;
+	border-top: 2px dashed var(--line-strong);
+	background: var(--ground);
+	color: var(--ink-2);
+	font-size: 0.875rem;
+	line-height: 1.45;
+}
+
+.slip-lead {
+	font-size: 1.1875rem;
+	font-weight: 800;
+	line-height: 1.25;
+}
+
+.slip-state p + p {
+	margin-top: 0.5rem;
+	color: var(--ink-2);
+}
+
+.slip-state .button {
+	margin-top: 1.125rem;
+}
+
+.slip-note {
+	margin-top: 0.5rem;
+	color: var(--ink-2);
+	font-size: 0.875rem;
+	line-height: 1.45;
+}
+
+.sum-label {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1rem;
+	color: var(--ink-2);
+	font-size: 0.9375rem;
+	font-weight: 700;
+}
+
+.net {
+	font-family: var(--mono);
+	font-size: 0.8125rem;
+	font-weight: 500;
+}
+
+/* The one large figure. Mono, so every digit can be told from its neighbour. */
+.sum-ada {
+	margin-top: 0.125rem;
+	font-family: var(--mono);
+	font-size: clamp(1.625rem, 7.5vw, 2.25rem);
+	font-weight: 700;
+	line-height: 1.15;
+	letter-spacing: -0.035em;
+	overflow-wrap: anywhere;
+}
+
+/* Millions of ADA with all six decimals still has to sit on one line. */
+.sum-ada.is-long {
+	font-size: clamp(1.125rem, 5.2vw, 1.5rem);
+	letter-spacing: -0.03em;
+}
+
+.sum-ada span {
+	color: var(--ink-2);
+	font-family: var(--sans);
+	font-size: 1rem;
+	letter-spacing: 0;
+}
+
+.held {
+	margin-top: 1.25rem;
+	padding-top: 1rem;
+	border-top: 1px solid var(--line);
+}
+
+.held h3 {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	font-size: 1rem;
+	font-weight: 800;
+}
+
+.held h3 span {
+	color: var(--ink-2);
+	font-family: var(--mono);
+	font-weight: 500;
+}
+
+.held ul {
+	margin-top: 0.375rem;
+}
+
+.held li {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+	align-items: baseline;
+	gap: 0.125rem 1rem;
+	padding-block: 0.5rem;
+	border-top: 1px solid var(--line);
+}
+
+.held li:first-child {
+	border-top: 0;
+}
+
+.held b {
+	display: block;
+	font-weight: 700;
+	line-height: 1.3;
+	overflow-wrap: anywhere;
+}
+
+/* A name that is not plain text is shown as its bytes. */
+.held .raw {
+	font-family: var(--mono);
+	font-size: 0.9375rem;
+	font-weight: 500;
+}
+
+.held code {
+	display: block;
+	color: var(--ink-2);
+	font-family: var(--mono);
+	font-size: 0.8125rem;
+}
+
+.held .qty {
+	max-width: 11rem;
+	font-family: var(--mono);
+	font-size: 0.9375rem;
+	font-variant-numeric: tabular-nums;
+	text-align: right;
+	overflow-wrap: anywhere;
+}
+
+.held ul + .slip-note {
+	margin-top: 0.75rem;
+}
+
+/* ---------- Buttons ---------- */
+
+.button {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	min-height: 2.75rem;
+	padding: 0.5rem 1.125rem;
+	border: 2px solid var(--ink);
+	border-radius: 999px;
+	background: transparent;
+	color: var(--ink);
+	font: inherit;
+	font-weight: 700;
+	line-height: 1.2;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.button:hover {
+	background: var(--ink);
+	color: var(--ground);
+}
+
+.button[aria-expanded="true"] {
+	border-color: var(--yellow);
+	background: var(--yellow);
+	color: var(--hazard-ink);
+}
+
+.button .icon {
+	width: 1.125rem;
+	height: 1.125rem;
+}
+
+.icon-out {
+	margin-left: -0.15rem;
+}
+
+/* ---------- Sections ---------- */
+
+.section {
+	padding-block: clamp(3rem, 7vw, 5.5rem) 0;
+}
+
+.section-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem 1.5rem;
+	margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+h2 {
+	font-size: clamp(2.5rem, 6.4vw, 4.75rem);
+	font-weight: 800;
+	line-height: 0.95;
+	letter-spacing: -0.04em;
+}
+
+/* ---------- Protect yourself: hazard tape ---------- */
+
+.hazard {
+	position: relative;
+	margin-top: clamp(3.5rem, 8vw, 6rem);
+	padding-block: clamp(3.75rem, 8vw, 6rem);
+	background: var(--yellow);
+	color: var(--hazard-ink);
+}
+
+.hazard::before,
+.hazard::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	height: 1rem;
+	background: repeating-linear-gradient(-45deg, var(--hazard-ink) 0 1rem, transparent 1rem 2rem);
+}
+
+.hazard::before { top: 0; }
+.hazard::after { bottom: 0; }
+
+.hazard :focus-visible {
+	outline-color: var(--hazard-ink);
+}
+
+.hazard .button {
+	border-color: var(--hazard-ink);
+	background: var(--hazard-ink);
+	color: var(--yellow);
+}
+
+.hazard .button:hover {
+	background: transparent;
+	color: var(--hazard-ink);
+}
+
+.rules {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+	gap: 0 clamp(2rem, 5vw, 4.5rem);
+	counter-reset: rule;
+}
+
+.rules li {
+	display: grid;
+	grid-template-columns: 3.75rem minmax(0, 1fr);
+	align-content: start;
+	padding-block: 1.375rem;
+	border-top: 2px solid var(--hazard-ink);
+	counter-increment: rule;
+}
+
+.rules li::before {
+	content: counter(rule);
+	grid-row: 1 / span 4;
+	font-size: 3.25rem;
+	font-weight: 800;
+	line-height: 0.82;
+	letter-spacing: -0.04em;
+	font-variant-numeric: tabular-nums;
+}
+
+.rules p {
+	grid-column: 2;
+	max-width: 34rem;
+	color: var(--hazard-ink-2);
+}
+
+.rules p + p {
+	margin-top: 0.375rem;
+}
+
+.rules .rule {
+	color: var(--hazard-ink);
+	font-size: 1.25rem;
+	font-weight: 700;
+	line-height: 1.25;
+}
+
+/* ---------- News ---------- */
+
+.suggest {
+	max-width: 44rem;
+	margin-bottom: 1.5rem;
+	padding: 1rem 1.25rem;
+	border-radius: 0.875rem;
+	background: var(--blue-wash);
+}
+
+.news li {
+	display: grid;
+	grid-template-columns: 7.5rem minmax(0, 1fr) auto;
+	align-items: baseline;
+	gap: 0.25rem 1.5rem;
+	padding-block: 1.05rem;
+	border-top: 2px solid var(--ink);
+}
+
+.news li:last-child {
+	border-bottom: 2px solid var(--ink);
+}
+
+.news time {
+	color: var(--blue);
+	font-family: var(--mono);
+	font-size: 0.9375rem;
+	font-weight: 500;
+	white-space: nowrap;
+}
+
+.news a {
+	color: var(--ink);
+	font-size: 1.25rem;
+	font-weight: 700;
+	line-height: 1.25;
+	text-decoration: none;
+}
+
+.news a:hover {
+	color: var(--blue);
+	text-decoration: underline;
+}
+
+.news .by {
+	color: var(--ink-2);
+	text-align: right;
+}
+
+.news .kind {
+	margin-left: 0.625rem;
+	padding: 0.12rem 0.55rem;
+	border-radius: 999px;
+	background: var(--ink);
+	color: var(--ground);
+	font-size: 0.8125rem;
+	font-weight: 700;
+	vertical-align: 0.15em;
+	white-space: nowrap;
+}
+
+.news .news-empty {
+	display: block;
+	grid-column: 1 / -1;
+	color: var(--ink-2);
+}
+
+/* ---------- About: the second stitched panel ---------- */
+
+.back-wrap {
+	margin-top: clamp(3.5rem, 8vw, 6rem);
+	padding-bottom: var(--gutter);
+}
+
+.back {
+	position: relative;
+	padding: clamp(2.5rem, 5.5vw, 4.25rem) clamp(1.75rem, 4.6vw, 3.75rem) clamp(2.25rem, 4.6vw, 3.5rem);
+	border-radius: var(--panel-radius);
+	background: var(--pocket);
+	color: var(--pocket-ink-2);
+}
+
+.back :focus-visible {
+	outline-color: var(--yellow);
+}
+
+.back h2,
+.back h3,
+.back strong {
+	color: var(--pocket-ink);
+}
+
+.back a {
+	color: var(--pocket-ink);
+}
+
+.about {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+	gap: 2rem clamp(2rem, 4vw, 3.5rem);
+}
+
+.about h3 {
+	margin-bottom: 0.75rem;
+	font-size: 1.375rem;
+	font-weight: 800;
+	line-height: 1.2;
+	letter-spacing: -0.01em;
+}
+
+.about ul + h3 {
+	margin-top: 2rem;
+}
+
+.about p + p,
+.links li + li {
+	margin-top: 0.75rem;
+}
+
+.about strong {
+	font-weight: 700;
+}
+
+.about a {
+	overflow-wrap: anywhere;
+}
+
+.related li {
+	display: flex;
+	justify-content: space-between;
+	gap: 1rem;
+	padding-bottom: 0.75rem;
+	border-bottom: 1px solid var(--stitch);
+}
+
+.related a {
+	font-family: var(--mono);
+	font-size: 0.9375rem;
+}
+
+.credits {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 1.75rem 3rem;
+	margin-top: clamp(2.5rem, 5vw, 3.75rem);
+	padding-top: 1.75rem;
+	border-top: 2px dashed var(--stitch);
+}
+
+.credits-who p {
+	color: var(--pocket-ink);
+	font-size: 1.25rem;
+	font-weight: 700;
+	line-height: 1.4;
+}
+
+.credits-version p {
+	font-weight: 700;
+}
+
+/* ---------- Narrower screens ---------- */
+
+/* Short filter labels wherever the four long ones would no longer fit on one line. */
+@media (max-width: 67.99rem) {
+	.chip .long {
+		display: none;
+	}
+
+	.chip .short {
+		display: inline;
+	}
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 47.99rem) {
+	.top-row {
+		flex-wrap: wrap;
+		gap: 0.75rem 1rem;
+		padding-top: 1rem;
+	}
+
+	.brand img {
+		height: 1.5rem;
+	}
+
+	.top-nav {
+		order: 3;
+		width: 100%;
+		gap: 1.25rem;
+		overflow-x: auto;
+		scrollbar-width: none;
+		white-space: nowrap;
+	}
+
+	.top-nav a {
+		padding-block: 0.375rem;
+	}
+
+	.deck {
+		--slot: 38px;
+		--mini-w: 6rem;
+		--mini-h: 9rem;
+		--tuck: 2.25rem;
+
+		padding-inline: 2.5rem;
+	}
+
+	.mini {
+		padding: 0.375rem;
+		border-radius: 0.75rem;
+	}
+
+	.mini .app {
+		width: 2.25rem;
+		height: 2.25rem;
+		border-radius: 0.5625rem;
+	}
+
+	.mini .app img {
+		width: 1.75rem;
+		height: 1.75rem;
+	}
+
+	.mini-name {
+		font-size: 0.8125rem;
+	}
+
+	.sticker {
+		top: -1.25rem;
+		width: 4.75rem;
+		height: 4.75rem;
+	}
+
+	.sticker b {
+		font-size: 1.875rem;
+	}
+
+	.sticker span {
+		font-size: 0.75rem;
+	}
+
+	.tools-row {
+		gap: 0.5rem 0.75rem;
+		padding-block: 0.625rem;
+	}
+
+	.search {
+		flex: 1 1 0;
+		max-width: none;
+	}
+
+	.search kbd {
+		display: none;
+	}
+
+	.search input {
+		padding-right: 1rem;
+	}
+
+	.count {
+		margin-left: 0;
+		font-size: 0.9375rem;
+	}
+
+	/* One row of filters; it scrolls sideways if a narrow phone can't fit all three. */
+	.filters {
+		flex-wrap: nowrap;
+		gap: 0.375rem;
+		margin: -4px;
+		padding: 4px;
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+
+	.filters::-webkit-scrollbar {
+		display: none;
+	}
+
+	.chip-face {
+		gap: 0.375rem;
+		height: 2.5rem;
+		padding: 0 0.7rem 0 0.5rem;
+		font-size: 0.9375rem;
+	}
+
+	.chip-face::before {
+		width: 0.9375rem;
+		height: 0.9375rem;
+	}
+
+	/* Cards go from card-shaped to a banner: icon, then name over address. */
+	.grid {
+		gap: 1.5rem;
+	}
+
+	.face {
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		grid-template-rows: auto auto;
+		column-gap: 0.875rem;
+		align-items: center;
+		aspect-ratio: auto;
+		padding: 0.9375rem 1rem;
+	}
+
+	.face .app {
+		grid-area: 1 / 1 / span 2 / auto;
+	}
+
+	.face h2 {
+		grid-area: 1 / 2;
+		align-self: end;
+		font-size: 1.4375rem;
+	}
+
+	.host {
+		grid-area: 2 / 2 / auto / -1;
+		align-self: start;
+		margin-top: 0.15rem;
+	}
+
+	.face .out {
+		grid-area: 1 / 3;
+		align-self: start;
+	}
+
+	.face .flag-beta {
+		grid-area: 1 / 3;
+		margin-right: 2rem;
+	}
+
+	.info {
+		right: 0.875rem;
+		bottom: 0.6875rem;
+		width: 1.75rem;
+		height: 1.75rem;
+		font-size: 0.9375rem;
+	}
+
+	/* On a banner the arrow is just above it: the target grows every way but up. */
+	.info::after {
+		top: -0.1875rem;
+	}
+
+	.face-add {
+		grid-template-columns: auto minmax(0, 1fr);
+		grid-template-rows: auto auto;
+		column-gap: 0.875rem;
+		row-gap: 0.1rem;
+	}
+
+	.face-add .plus {
+		grid-area: 1 / 1 / span 2 / auto;
+		margin-bottom: 0;
+	}
+
+	.face-add b {
+		align-self: end;
+	}
+
+	.tile {
+		scroll-margin-top: 8.5rem;
+	}
+
+	.rules li {
+		grid-template-columns: 3rem minmax(0, 1fr);
+	}
+
+	.rules li::before {
+		font-size: 2.5rem;
+	}
+
+	.news li {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.news .by {
+		text-align: left;
+	}
+
+	.credits {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+}
+
+@media (max-width: 24.99rem) {
+	.chip-face {
+		padding: 0 0.625rem 0 0.4375rem;
+		font-size: 0.875rem;
+	}
+}
+
+@media (max-width: 24.4rem) {
+	.sticker {
+		top: -2rem;
+		right: 0.75rem;
+		width: 4.25rem;
+		height: 4.25rem;
+	}
+
+	.sticker b {
+		font-size: 1.625rem;
+	}
+}
+
+@media (max-width: 21.5rem) {
+	.top-nav a[href="#wallets"] {
+		display: none;
+	}
+}
+
+/* ---------- Motion ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+
+	.button,
+	.chip-face,
+	.icon-button {
+		transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+	}
+
+	.face {
+		transition: transform 0.3s var(--spring), box-shadow 0.3s;
+	}
+
+	.face .out {
+		transition: transform 0.2s;
+	}
+
+	/* Cards lean when you reach for them, alternately left and right. */
+	.tile:hover .face {
+		transform: translateY(-0.4rem) rotate(-1.4deg);
+		box-shadow:
+			0 0 0 1px var(--card-edge),
+			0 1.75rem 2rem -1.125rem var(--card-glow, rgba(0, 51, 173, 0.8));
+	}
+
+	.tile:nth-child(even):hover .face {
+		transform: translateY(-0.4rem) rotate(1.4deg);
+	}
+
+	.tile-add:hover .face,
+	.tile-add:nth-child(even):hover .face {
+		transform: none;
+		box-shadow: none;
+	}
+
+	.tile.is-loading .face,
+	.tile.is-loading .bar {
+		animation: breathe 1.4s ease-in-out infinite alternate;
+	}
+
+	.info {
+		transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+	}
+
+	.slip[open] {
+		animation: slip-in 0.24s ease-out;
+	}
+
+	.slip.is-asking .slip-lead {
+		animation: breathe 1s ease-in-out infinite alternate;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.slot,
+	.mini {
+		transition: none !important;
+	}
+}
+
+@keyframes breathe {
+	from { opacity: 1; }
+	to { opacity: 0.45; }
+}
+
+@keyframes slip-in {
+	from { opacity: 0; transform: translateY(0.75rem); }
+}
+
+@media print {
+	.tools,
+	.deck,
+	.sticker,
+	.icon-button,
+	.top-nav,
+	.info,
+	.slip,
+	.skip {
+		display: none;
+	}
+}
