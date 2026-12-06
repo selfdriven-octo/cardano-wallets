@@ -16,14 +16,14 @@ The page is a card holder. A stitched Cardano-blue pocket holds the headline, wi
 | Path | Purpose |
 |---|---|
 | `docs/index.html` | Page shell and all static copy (Protect yourself, About, credits, the shell of the wallet assets panel). |
-| `docs/css/2182.style-3.2.1.css` | All styling. Tokens in `:root`, then layout top to bottom. No framework. |
-| `docs/js/2182.cardano.wallets-3.2.1.js` | Fetch, search, filters, the fan of cards, card colours, the wallet assets panel, news, theme toggle. No libraries. |
+| `docs/css/2182.style-3.2.2.css` | All styling. Tokens in `:root`, then layout top to bottom. No framework. |
+| `docs/js/2182.cardano.wallets-3.2.2.js` | Fetch, search, filters, the fan of cards, card colours, the wallet assets panel, news, theme toggle. No libraries. |
 | `docs/fonts/atkinson-hyperlegible-{next,mono}-var.woff2` | Self-hosted variable fonts, latin subset, with their OFL texts alongside. |
 | `docs/images/svg/*.icon.svg` | Wallet icons, named by `images.icon` in the data. `blank.icon.svg` is the fallback. |
 | `docs/classic.html` | The previous Landkit page (noindex), kept for reference and rollback. |
 | `data/cardano-wallets.json`, `data/cardano-wallets-news.json` | Source of truth, CC0. Read at runtime from raw.githubusercontent.com (`main`), so a data PR goes live without touching `docs/`. |
 
-Only `classic.html` still uses `docs/css/landkit*`, `entityos*`, `mapbox-gl*`, `2182.style-2.0.0.css`, `2032.style-1.0.0.css`, every script in `docs/js/` other than the 3.2.1 one, and `docs/fonts/HKGroteskPro*` / `Feather.ttf`. Delete them together with `classic.html` when it is no longer wanted. An earlier 3.x stylesheet or script is superseded and nothing loads it; delete it once the newer one is live.
+Only `classic.html` still uses `docs/css/landkit*`, `entityos*`, `mapbox-gl*`, `2182.style-2.0.0.css`, `2032.style-1.0.0.css`, every script in `docs/js/` other than the 3.2.2 one, and `docs/fonts/HKGroteskPro*` / `Feather.ttf`. Delete them together with `classic.html` when it is no longer wanted. An earlier 3.x stylesheet or script is superseded and nothing loads it; delete it once the newer one is live.
 
 Local preview: `cd docs && python3 -m http.server 8000`.
 
@@ -34,9 +34,9 @@ Local preview: `cd docs && python3 -m http.server 8000`.
 - The list does not endorse. No "verified", "recommended" or "safe" wording, no ranking. The list keeps the data's order; the fan of cards is shuffled on every visit so no wallet owns the front.
 - Lettering on a card is white only where white reaches 4.5:1 on the card colour; everywhere else it is the dark ink. `inkFor()` does this for flat colours; a gradient in `CARDS` must state `ink` itself.
 - The icon tile stays white in both themes. The icons are a mix of transparent and opaque SVGs (Ledger is black on transparent), so a coloured tile hides some of them.
-- The "i" sits in the card's bottom right corner, opposite the arrow, in the card's own lettering colour, and fills with that colour on hover. The whole card is a link, so the button is positioned above it (`z-index: 1`); `.face-ask` on the card keeps the address clear of the button. On phone banners its tap target grows every way but up, so it never covers the arrow.
+- The wallet button (`.ask`, a small wallet in a circle) sits in the card's bottom right corner, opposite the arrow, in the card's own lettering colour. On hover it fills with that colour and draws the icon in `--card-ink-on`, the other ink, which `cardVars()` sets beside `--card-ink`. Never use `var(--card)` as a colour: it can be a gradient, which voids the declaration (3.2.1 did, and the icon vanished into the fill on gradient cards). The whole card is a link, so the button is positioned above it (`z-index: 1`); `.face-ask` on the card keeps the address clear of the button. On phone banners its tap target grows every way but up, so it never covers the arrow.
 - Yellow means caution or "selected": the Protect yourself band, the count sticker, ticked filters, the Beta flag, a card picked from the fan. Green means installed in this browser. Do not use either as decoration.
-- The page asks a wallet for something only when its "i" is pressed, and then only `enable()`, `getNetworkId()` and `getBalance()`. Never addresses, UTXOs, signing or submitting. Nothing read from a wallet is stored or sent anywhere, and closing the panel clears it from the page. Do not add a token-registry lookup for names or decimals: that would send the visitor's holdings to a third party.
+- The page asks a wallet for something only when the wallet button on its card is pressed, and then only `enable()`, `getNetworkId()` and `getBalance()`. Never addresses, UTXOs, signing or submitting. Nothing read from a wallet is stored or sent anywhere, and closing the panel clears it from the page. Do not add a token-registry lookup for names or decimals: that would send the visitor's holdings to a third party.
 - CSS and JS are cache-busted by file name. When either changes, bump the version in the name and update the reference in `index.html`.
 - Copy in Protect yourself and About is carried over from v1 word for word, apart from two typo fixes. The credits still say "Version 1.0.0" and About still says a "full look-and-feel creative update" is to come: both are the owner's call.
 
@@ -52,10 +52,10 @@ Wallet fields rendered or filtered on: `name`, `caption`, `url`, `images.icon`, 
 | `user-experiences` includes `dgov` | Shown by "dGov compatible" |
 | `networks` includes `midnight` | Shown by "Supports Midnight"; ticking it also shows a line saying what that means |
 | `window.cardano[name]` exists | "Installed in this browser" flag |
-| `window.cardano[name].enable` is a function | An "i" button in the card's bottom right corner, which opens the wallet assets panel |
+| `window.cardano[name].enable` is a function | A wallet button in the card's bottom right corner, which opens the wallet assets panel |
 
 - Search is a case-insensitive substring match on `name`, `caption` and the `description` lines.
-- Installed-wallet detection only reads `window.cardano`; it never calls `enable()` (only the "i" button does, see below). Aliases: `eternl` also matches `ccvault`, `typhon` also matches `typhoncip30`. It runs on every render and once more 2 seconds after load, because extensions can inject late.
+- Installed-wallet detection only reads `window.cardano`; it never calls `enable()` (only the wallet button does, see below). Aliases: `eternl` also matches `ccvault`, `typhon` also matches `typhoncip30`. It runs on every render and once more 2 seconds after load, because extensions can inject late.
 - When a search matches only beta wallets, the empty state says so and offers "Include beta wallets".
 - With no search text and no narrowing filter ticked, the list ends on a dashed "Your wallet here" slot that links to `cardano-wallets.json` on GitHub.
 - `networks: ["midnight"]` means the wallet has its own Midnight wallet on Midnight mainnet: Midnight addresses, DUST and shielded transactions. Holding NIGHT as a Cardano native token does not count, because any wallet that shows Cardano tokens does that. A wallet marked this way also gets a plain `description` line ("Midnight Network (Browser Extension)"), which is what appears under its card and what search matches; the page adds no flag of its own.
@@ -63,7 +63,7 @@ Wallet fields rendered or filtered on: `name`, `caption`, `url`, `images.icon`, 
 
 ## What is in a wallet
 
-The "i" in the bottom right corner of an installed wallet's card opens `<dialog id="wallet-assets">`: the wallet's own card across the top (same `--card` colours as its list card), then a slip listing what it holds.
+The wallet button in the bottom right corner of an installed wallet's card opens `<dialog id="wallet-assets">`: the wallet's own card across the top (same `--card` colours as its list card), then a slip listing what it holds.
 
 - `openAssets(name)` fills the head and shows the dialog; `askAssets()` calls the wallet's `enable()`, then `getNetworkId()` and `getBalance()`; `showAssets()` renders. `providerOf()` finds the entry point with the same aliases as installed detection, and is always called as a method so the wallet keeps its `this`.
 - The balance arrives as CBOR hex. `decodeCbor()` is a small reader written for it: integers as `BigInt` (lovelace passes 2^53), byte strings, arrays, maps, tags, definite and indefinite lengths. It throws on anything else, on input that runs short, and on counts larger than the bytes left. The script uses `BigInt()` calls, never `10n` literals, so older browsers still parse the file.
@@ -72,7 +72,7 @@ The "i" in the bottom right corner of an installed wallet's card opens `<dialog 
 - Token amounts are the on-chain quantities with no decimals applied (1 NIGHT shows as 1,000,000), because decimals live in off-chain registries. The panel says so.
 - The list shows the first 250 tokens, text names A to Z and then hex names, and says how many it left out.
 - States: asking (the wallet shows its own prompt), did not connect (declined or closed), answered but unreadable, not answering. The last three offer "Ask again".
-- Each request carries a ticket. Closing the dialog (button, Esc, or a click on the backdrop) bumps the ticket, so a late answer is dropped, empties the panel and puts focus back on the "i".
+- Each request carries a ticket. Closing the dialog (button, Esc, or a click on the backdrop) bumps the ticket, so a late answer is dropped, empties the panel and puts focus back on the button.
 - Tested on 2026-12-06 against simulated wallets only (well-formed, ADA-only, testnet, declined, never answering, malformed and hostile answers). Try it with a real extension after any change to this code.
 
 ## Card colours
